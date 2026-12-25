@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanvi Niturkar — Software Engineer &amp; Founder, viatelier.studio</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Fonts: Playfair Display (Wine-Red Editorial Serif) + Inter (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue-top: #C2DDE9;
+      --blue-bot: #B8D4E3;
+      --sceptre-red: #4D0E12;
+      --transparent-yellow: #F5EFC6;
+      --potting-soil: #4A2E27;
+      --java-brown: #231815;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--java-brown);
+      background-color: var(--blue-top);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(180deg, #C2DDE9 0%, #B8D4E3 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    /* Floating Frosted-Glass Pill Navbar */
+    .glass-nav {
+      background: rgba(245, 250, 253, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px rgba(35, 24, 21, 0.10);
+    }
+
+    /* Floating Glassmorphic Hero Pills */
+    .hero-pill {
+      background: rgba(245, 250, 253, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 34px rgba(35, 24, 21, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .hero-pill:hover {
+      box-shadow: 0 22px 42px rgba(77, 14, 18, 0.18);
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .hero-pill-butter {
+      background: rgba(245, 239, 198, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 34px rgba(77, 14, 18, 0.14);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .hero-pill-butter:hover {
+      box-shadow: 0 22px 42px rgba(77, 14, 18, 0.22);
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    /* Frosted Card for Resume/Experience/Skills */
+    .frosted-card {
+      background: rgba(246, 250, 253, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 14px 32px rgba(35, 24, 21, 0.08);
+    }
+
+    /* Float Animations for Miniatures & Pills */
+    @keyframes floatSlowA {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+    @keyframes floatSlowB {
+      0%, 100% { transform: translateY(0px) rotate(1.5deg); }
+      50% { transform: translateY(-11px) rotate(-1deg); }
+    }
+    @keyframes floatSlowC {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-8px) rotate(1.2deg); }
+    }
+    @keyframes floatSlowD {
+      0%, 100% { transform: translateY(0px) rotate(1deg); }
+      50% { transform: translateY(-10px) rotate(-0.8deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+    }
+
+    .anim-float-a { animation: floatSlowA 5.8s ease-in-out infinite; }
+    .anim-float-b { animation: floatSlowB 6.6s ease-in-out 0.4s infinite; }
+    .anim-float-c { animation: floatSlowC 6.1s ease-in-out 0.9s infinite; }
+    .anim-float-d { animation: floatSlowD 7.0s ease-in-out 0.2s infinite; }
+    .anim-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+
+    /* 3D Miniature Prop Soft Drop Shadow */
+    .prop-3d {
+      filter: drop-shadow(0 12px 14px rgba(35, 24, 21, 0.22));
+      transition: transform 0.25s ease;
+    }
+
+    /* Hero portrait subtle shadow directly on grid (no harsh box) */
+    .hero-cutout {
+      filter: drop-shadow(0 24px 36px rgba(35, 24, 21, 0.22));
+      transition: transform 0.16s ease-out;
+      will-change: transform;
+    }
+
+    /* === 3D SWINGING DOUBLE-DOOR PROJECT CARDS (2-COL GRID) === */
+    .door-scene {
+      perspective: 1600px;
+    }
+
+    .door-widget {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: rgba(252, 250, 245, 0.96);
+      border: 2px solid rgba(77, 14, 18, 0.22);
+      box-shadow: 0 20px 42px rgba(35, 24, 21, 0.14);
+      cursor: pointer;
+    }
+
+    .door-interior {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 239, 198, 0.55) 100%);
+      z-index: 1;
+    }
+
+    .door-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 10;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      backface-visibility: hidden;
+    }
+
+    .door-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 1px solid rgba(77, 14, 18, 0.18);
+      background:
+        linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(135deg, #D9EAF2 0%, #C2DDE9 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+    }
+
+    .door-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 1px solid rgba(77, 14, 18, 0.18);
+      background:
+        linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(225deg, #D9EAF2 0%, #B8D4E3 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+    }
+
+    .door-left-butter {
+      background:
+        linear-gradient(to right, rgba(77, 14, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(77, 14, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(135deg, #FAF5D6 0%, #F5EFC6 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+    }
+    .door-right-butter {
+      background:
+        linear-gradient(to right, rgba(77, 14, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(77, 14, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(225deg, #FAF5D6 0%, #EDE3B1 100%);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+    }
+
+    .door-widget.is-open .door-left {
+      transform: rotateY(-108deg);
+      box-shadow: 16px 0 32px rgba(35, 24, 21, 0.18);
+    }
+
+    .door-widget.is-open .door-right {
+      transform: rotateY(108deg);
+      box-shadow: -16px 0 32px rgba(35, 24, 21, 0.18);
+    }
+
+    .door-overlay-label {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      transition: opacity 0.28s ease, transform 0.36s ease;
+    }
+
+    .door-widget.is-open .door-overlay-label {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    /* Resume Modal */
+    dialog#resumeModal {
+      border: 2px solid rgba(77, 14, 18, 0.28);
+      border-radius: 26px;
+      background: #FCFBF7;
+      color: var(--java-brown);
+      box-shadow: 0 28px 70px rgba(35, 24, 21, 0.28);
+      max-width: 760px;
+      width: calc(100% - 2rem);
+      padding: 0;
+    }
+
+    dialog#resumeModal::backdrop {
+      background: rgba(35, 24, 21, 0.42);
+      backdrop-filter: blur(5px);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      dialog#resumeModal { position: static; box-shadow: none; border: none; width: 100%; max-width: 100%; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#4D0E12] selection:text-[#F5EFC6]">
+
+  <!-- FLOATING FROSTED-GLASS PILL NAVBAR -->
+  <header class="no-print fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 flex justify-center">
+    <nav class="glass-nav w-full max-w-6xl rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
+      <!-- Left Vi_atelier Logo Mark + Brand -->
+      <a href="#about" class="flex items-center gap-2.5 shrink-0 group">
+        <img
+          src="logo.png"
+          alt="Vi_atelier Logo"
+          class="w-9 h-9 rounded-lg object-cover shadow-sm border border-[#4D0E12]/20 group-hover:scale-105 transition shrink-0"
+        />
+        <span class="font-serif-display font-bold text-base sm:text-lg text-[#4D0E12] tracking-tight whitespace-nowrap">
+          tanvi niturkar <span class="text-xs opacity-80">✦</span>
+        </span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <div class="hidden md:flex items-center gap-1 bg-white/55 rounded-full p-1 text-xs font-medium text-[#4A2E27]">
+        <a href="#about" class="px-3.5 py-1.5 rounded-full bg-white text-[#4D0E12] font-semibold shadow-sm transition">About</a>
+        <a href="#projects" class="px-3.5 py-1.5 rounded-full hover:bg-white/80 hover:text-[#4D0E12] transition">Projects</a>
+        <a href="#studio" class="px-3.5 py-1.5 rounded-full hover:bg-white/80 hover:text-[#4D0E12] transition">Studio</a>
+        <a href="#experience" class="px-3.5 py-1.5 rounded-full hover:bg-white/80 hover:text-[#4D0E12] transition">Experience</a>
+        <a href="#contact" class="px-3.5 py-1.5 rounded-full hover:bg-white/80 hover:text-[#4D0E12] transition">Contact</a>
+      </div>
+
+      <!-- Right Actions: Burgundy Bow Download Resume + Get in Touch -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="openResumeBtn"
+          class="bg-[#4D0E12] hover:bg-[#3A0A0D] text-[#F5EFC6] text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full transition shadow-sm cursor-pointer flex items-center gap-1.5"
+        >
+          <!-- Inline Satin Bow SVG -->
+          <svg width="14" height="12" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+            <path d="M12 10C9 5 3 2 2 7C1 11 6 12 12 10Z" fill="#F5EFC6" fill-opacity="0.9"/>
+            <path d="M12 10C15 5 21 2 22 7C23 11 18 12 12 10Z" fill="#F5EFC6" fill-opacity="0.9"/>
+            <circle cx="12" cy="10" r="2.2" fill="#F5EFC6"/>
+            <path d="M10.5 11.5L7 19" stroke="#F5EFC6" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M13.5 11.5L17 19" stroke="#F5EFC6" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Download Resume</span>
+        </button>
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex border border-[#4D0E12]/35 bg-white/65 hover:bg-white text-[#4D0E12] text-xs font-semibold px-4 py-2 rounded-full transition"
+        >
+          Get in Touch
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION WITH 3D MINIATURES, TRANSPARENT PORTRAIT & FLOATING PILLS -->
+  <section id="about" class="relative min-h-screen w-full pt-28 pb-16 px-4 sm:px-8 flex flex-col items-center justify-end overflow-hidden">
+    <div class="relative w-full max-w-7xl mx-auto flex flex-col items-center justify-end min-h-[82vh]">
+
+      <!-- === REAL TRANSPARENT 3D MINIATURE STUDIO PROPS === -->
+      <div class="pointer-events-none select-none hidden sm:block absolute inset-0 z-10 overflow-visible">
+
+        <!-- 1. Stacked Vintage Books (Top Left) -->
+        <img src="books.png" alt="Study books" onerror="this.style.display='none'"
+          class="prop-3d anim-float-a absolute top-[6%] left-[2%] lg:left-[4%] w-24 lg:w-28 object-contain" />
+
+        <!-- 2. Skincare Set (Upper Left) -->
+        <img src="skincare.png" alt="Skincare" onerror="this.style.display='none'"
+          class="prop-3d anim-float-c absolute top-[18%] left-[12%] lg:left-[15%] w-20 lg:w-24 object-contain" />
+
+        <!-- 3. Satin Burgundy Bow (Left) -->
+        <img src="bow.png" alt="Burgundy bow" onerror="this.style.display='none'"
+          class="prop-3d anim-float-b absolute top-[38%] left-[1%] lg:left-[2.5%] w-16 lg:w-20 object-contain" />
+
+        <!-- 4. Iced Coffee (Bottom Left) -->
+        <img src="coffee.png" alt="Iced coffee" onerror="this.style.display='none'"
+          class="prop-3d anim-float-a absolute bottom-[16%] left-[2%] lg:left-[4%] w-20 lg:w-24 object-contain" />
+
+        <!-- 5. Spiral Notebook & Gold Pen (Lower Left-Mid) -->
+        <img src="notebook.png" alt="Notebook and pen" onerror="this.style.display='none'"
+          class="prop-3d anim-float-d absolute bottom-[5%] left-[12%] lg:left-[16%] w-24 lg:w-28 object-contain" />
+
+        <!-- 6. Silver Laptop (Top Right) -->
+        <img src="laptop.png" alt="Silver laptop" onerror="this.style.display='none'"
+          class="prop-3d anim-float-b absolute top-[6%] right-[2%] lg:right-[5%] w-28 lg:w-32 object-contain" />
+
+        <!-- 7. Blueberry Matcha Latte (Upper Right) -->
+        <img src="matcha.png" alt="Blueberry matcha" onerror="this.style.display='none'"
+          class="prop-3d anim-float-d absolute top-[20%] right-[12%] lg:right-[15%] w-20 lg:w-24 object-contain" />
+
+        <!-- 8. Clapperboard (Mid Right) -->
+        <img src="clapper.png" alt="Film clapperboard" onerror="this.style.display='none'"
+          class="prop-3d anim-float-c absolute top-[39%] right-[1.5%] lg:right-[3%] w-20 lg:w-24 object-contain" />
+
+        <!-- 9. Blueberry Boba (Lower Right) -->
+        <img src="boba.png" alt="Blueberry boba" onerror="this.style.display='none'"
+          class="prop-3d anim-float-a absolute bottom-[18%] right-[11%] lg:right-[14%] w-20 lg:w-24 object-contain" />
+
+        <!-- 10. Miniature CEO Tanvi (Bottom Right) -->
+        <img src="ceo-tanvi.png" alt="Miniature CEO Tanvi" onerror="this.style.display='none'"
+          class="prop-3d anim-float-b absolute bottom-[3%] right-[1%] lg:right-[3%] w-28 lg:w-32 object-contain" />
+
+        <!-- Subtle Sparkles -->
+        <div class="anim-twinkle absolute top-[12%] left-[29%] w-6 h-6 text-[#F5EFC6] drop-shadow">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
+        </div>
+        <div class="anim-twinkle absolute top-[15%] right-[28%] w-5 h-5 text-[#F5EFC6] drop-shadow" style="animation-delay: 1.1s">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
+        </div>
+      </div>
+
+      <!-- === 4 FLOATING HERO PROJECT PILLS (Desktop Symmetrical Placement) === -->
+      <div class="hidden lg:block absolute inset-0 pointer-events-none z-20">
+        <!-- Mochi (top left) -->
+        <a href="#project-mochi" class="hero-pill anim-float-a pointer-events-auto absolute top-[21%] left-[10%] xl:left-[12%] rounded-2xl px-5 py-3.5 max-w-[245px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-serif-display font-bold text-lg text-[#4D0E12] leading-tight">mochi</span>
+            <span class="text-[10px] font-mono bg-[#4D0E12]/10 text-[#4D0E12] px-2 py-0.5 rounded-full">IJSREM</span>
+          </div>
+          <div class="text-xs text-[#4A2E27] mt-1 leading-snug">AI website builder • Next.js 15 • E2B</div>
+        </a>
+
+        <!-- Nodebase (mid left) -->
+        <a href="#project-nodebase" class="hero-pill anim-float-b pointer-events-auto absolute top-[49%] left-[7%] xl:left-[9%] rounded-2xl px-5 py-3.5 max-w-[250px]">
+          <div class="font-serif-display font-bold text-lg text-[#4D0E12] leading-tight">nodebase</div>
+          <div class="text-xs text-[#4A2E27] mt-1 leading-snug">AI workflow automation • tRPC • Inngest</div>
+        </a>
+
+        <!-- SumiAI / vivid_ai (top right) -->
+        <a href="#project-sumiai" class="hero-pill anim-float-c pointer-events-auto absolute top-[22%] right-[10%] xl:right-[12%] rounded-2xl px-5 py-3.5 max-w-[240px]">
+          <div class="font-serif-display font-bold text-lg text-[#4D0E12] leading-tight">sumi_ai / vivid_ai</div>
+          <div class="text-xs text-[#4A2E27] mt-1 leading-snug">Text-to-image SaaS • MERN • Razorpay</div>
+        </a>
+
+        <!-- viatelier.studio (butter yellow mid right) -->
+        <a href="#project-viatelier" class="hero-pill-butter anim-float-d pointer-events-auto absolute top-[49%] right-[7%] xl:right-[9%] rounded-2xl px-5 py-3.5 max-w-[255px]">
+          <div class="font-serif-display italic font-bold text-lg text-[#4D0E12] leading-tight">viatelier.studio</div>
+          <div class="text-xs text-[#4A2E27] mt-1 leading-snug">AI creative studio • digital model Via</div>
+        </a>
+      </div>
+
+      <!-- === CENTERPIECE TRANSPARENT PORTRAIT CUTOUT (BIGGER) === -->
+      <div class="relative z-10 flex flex-col items-center w-full max-w-[720px] mx-auto">
+        <div id="heroParallax" class="hero-cutout relative w-full flex justify-center">
+          <img
+            src="tanvi.png"
+            alt="Tanvi Pradeep Niturkar"
+            id="heroPortraitImg"
+            class="w-[430px] sm:w-[540px] lg:w-[660px] h-auto max-h-[86vh] object-contain object-bottom select-none" onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback='1'; this.src='watermarked_img_18036955698435119147.png'; } else { this.onerror=null; this.src='https://placehold.co/540x620/4D0E12/F5EFC6?text=Tanvi+Niturkar'; }"
+          />
+        </div>
+
+        <!-- Clean Typography Below Portrait -->
+        <div class="relative z-30 -mt-10 sm:-mt-12 text-center px-3">
+          <h1 class="font-serif-display font-extrabold text-5xl sm:text-6xl lg:text-7xl text-[#4D0E12] tracking-tight leading-none drop-shadow-[0_2px_12px_rgba(245,239,198,0.95)]">
+            tanvi niturkar
+          </h1>
+          <p class="mt-3 text-sm sm:text-base font-semibold text-[#231815]">
+            software engineer <span class="text-[#4D0E12] mx-1.5">•</span> founder, <span class="font-serif-display italic text-[#4D0E12]">viatelier.studio</span>
+          </p>
+          <div class="mt-3.5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/85 backdrop-blur-md border border-white px-4 py-1.5 text-xs font-medium text-[#4A2E27] shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            Open for SDE &amp; AI Roles <span class="opacity-40">•</span> B.Tech IT '26 <span class="opacity-40">•</span> Latur, India
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Pills Grid -->
+      <div class="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl mt-10 z-20">
+        <a href="#project-mochi" class="hero-pill rounded-2xl px-4 py-3">
+          <div class="font-serif-display font-bold text-base text-[#4D0E12]">mochi</div>
+          <div class="text-xs text-[#4A2E27]">AI website builder • Next.js 15 • IJSREM</div>
+        </a>
+        <a href="#project-nodebase" class="hero-pill rounded-2xl px-4 py-3">
+          <div class="font-serif-display font-bold text-base text-[#4D0E12]">nodebase</div>
+          <div class="text-xs text-[#4A2E27]">AI workflow automation • tRPC • Inngest</div>
+        </a>
+        <a href="#project-sumiai" class="hero-pill rounded-2xl px-4 py-3">
+          <div class="font-serif-display font-bold text-base text-[#4D0E12]">sumi_ai / vivid_ai</div>
+          <div class="text-xs text-[#4A2E27]">Text-to-image SaaS • MERN • Razorpay</div>
+        </a>
+        <a href="#project-viatelier" class="hero-pill-butter rounded-2xl px-4 py-3">
+          <div class="font-serif-display italic font-bold text-base text-[#4D0E12]">viatelier.studio</div>
+          <div class="text-xs text-[#4A2E27]">AI creative studio • digital model Via</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION: BIGGER 2-COLUMN GRID WITH 3D SWINGING DOUBLE-DOOR CARDS -->
+  <section id="projects" class="py-20 px-4 sm:px-8 max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-[#4D0E12] bg-[#F5EFC6] px-4 py-1.5 rounded-full border border-[#4D0E12]/20 mb-3 shadow-sm">
+        Flagship Engineering &amp; Creative Studio
+      </span>
+      <h2 class="font-serif-display font-bold text-4xl sm:text-5xl text-[#4D0E12]">
+        projects &amp; studio doors
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-[#4A2E27] max-w-xl mx-auto">
+        Click any card below to swing open the 3D double doors and explore architecture, production metrics, tech stack, and links.
+      </p>
+    </div>
+
+    <!-- Spacious 2-Column Grid -->
+    <div class="door-scene grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- 1. NODEBASE -->
+      <article id="project-nodebase" class="door-widget" role="button" tabindex="0" aria-label="Open Nodebase 3D double doors">
+        <div class="door-interior">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-[#4D0E12] text-[#F5EFC6] px-2.5 py-1 rounded-full">Workflow Automation</span>
+              <span class="text-[10px] font-mono text-[#4A2E27]">Click to close</span>
+            </div>
+            <h3 class="font-serif-display font-bold text-2xl sm:text-3xl text-[#4D0E12]">Nodebase</h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-[#4A2E27] mt-2">
+              Graph-based workflow engine using topological sort and context-threading across 6 integrations (OpenAI, Anthropic, Gemini, Slack, Discord, HTTP). Features durable Inngest pub/sub execution, Polar billing, and AES-256 encrypted credentials.
+            </p>
+          </div>
+
+          <div>
+            <div class="grid grid-cols-3 gap-2 my-4 text-center">
+              <div class="rounded-xl bg-white border border-[#4D0E12]/15 py-2">
+                <div class="font-bold text-lg text-[#4D0E12]">58</div>
+                <div class="text-[10px] uppercase text-[#4A2E27]">Workflows</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#4D0E12]/15 py-2">
+                <div class="font-bold text-lg text-[#4D0E12]">6</div>
+                <div class="text-[10px] uppercase text-[#4A2E27]">Integrations</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#4D0E12]/15 py-2">
+                <div class="font-bold text-sm text-[#4D0E12] leading-7">AES-256</div>
+                <div class="text-[10px] uppercase text-[#4A2E27]">Security</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Next.js 15</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">React Flow</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">tRPC</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Prisma / Neon</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Inngest</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Better Auth</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Polar</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-4 py-1.5 rounded-full bg-[#4D0E12] text-[#F5EFC6] text-xs font-semibold hover:bg-[#3A0A0D] transition">GitHub ↗</a>
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-4 py-1.5 rounded-full bg-white text-[#4D0E12] border border-[#4D0E12]/30 text-xs font-semibold hover:bg-[#F5EFC6] transition">Live Demo ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="door-panel door-left"></div>
+        <div class="door-panel door-right"></div>
+        <div class="door-overlay-label">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-[#4A2E27] bg-white/75 px-3 py-1 rounded-full border border-white mb-3">01 // Workflow Engine</span>
+          <h3 class="font-serif-display font-bold text-4xl sm:text-5xl text-[#4D0E12]">Nodebase</h3>
+          <p class="text-xs text-[#4A2E27] mt-2 max-w-xs">Topological graph automation • 6 AI &amp; HTTP integrations</p>
+          <span class="mt-5 text-xs font-semibold px-4 py-2 rounded-full bg-[#4D0E12] text-[#F5EFC6] shadow-md">
+            Swing Doors Open →
+          </span>
+        </div>
+      </article>
+
+      <!-- 2. MOCHI -->
+      <article id="project-mochi" class="door-widget" role="button" tabindex="0" aria-label="Open Mochi 3D double doors">
+        <div class="door-interior">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-[#4D0E12] text-[#F5EFC6] px-2.5 py-1 rounded-full">Prompt-to-Prod • IJSREM</span>
+              <span class="text-[10px] font-mono text-[#4A2E27]">Click to close</span>
+            </div>
+            <h3 class="font-serif-display font-bold text-2xl sm:text-3xl text-[#4D0E12]">Mochi</h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-[#4A2E27] mt-2">
+              Multi-agent AI website builder (GPT-4.1 + Inngest Agent Kit) that generates full-stack Next.js apps from prompts via tool calling inside isolated E2B cloud sandboxes, with Clerk credit billing and dual-layer preview security. Published in IJSREM.
+            </p>
+          </div>
+
+          <div>
+            <div class="grid grid-cols-3 gap-2 my-4 text-center">
+              <div class="rounded-xl bg-white border border-[#4D0E12]/15 py-2">
+                <div class="font-bold text-lg text-[#4D0E12]">52</div>
+                <div class="text-[10px] uppercase text-[#4A2E27]">Users</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#4D0E12]/15 py-2">
+                <div class="font-bold text-lg text-[#4D0E12]">78</div>
+                <div class="text-[10px] uppercase text-[#4A2E27]">Apps Built</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#4D0E12]/15 py-2">
+                <div class="font-bold text-lg text-[#4D0E12]">~60s</div>
+                <div class="text-[10px] uppercase text-[#4A2E27]">Gen Time</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Next.js 15</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">GPT-4.1</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">E2B Sandbox</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">tRPC + Zod</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Prisma / Neon</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Inngest</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Clerk</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-4 py-1.5 rounded-full bg-[#4D0E12] text-[#F5EFC6] text-xs font-semibold hover:bg-[#3A0A0D] transition">GitHub ↗</a>
+              <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-4 py-1.5 rounded-full bg-white text-[#4D0E12] border border-[#4D0E12]/30 text-xs font-semibold hover:bg-[#F5EFC6] transition">Live Demo ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="door-panel door-left"></div>
+        <div class="door-panel door-right"></div>
+        <div class="door-overlay-label">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-[#4A2E27] bg-white/75 px-3 py-1 rounded-full border border-white mb-3">02 // Multi-Agent AI</span>
+          <h3 class="font-serif-display font-bold text-4xl sm:text-5xl text-[#4D0E12]">Mochi</h3>
+          <p class="text-xs text-[#4A2E27] mt-2 max-w-xs">Prompt-to-production website builder • Published IJSREM</p>
+          <span class="mt-5 text-xs font-semibold px-4 py-2 rounded-full bg-[#4D0E12] text-[#F5EFC6] shadow-md">
+            Swing Doors Open →
+          </span>
+        </div>
+      </article>
+
+      <!-- 3. SUMIAI / VIVID-AI -->
+      <article id="project-sumiai" class="door-widget" role="button" tabindex="0" aria-label="Open SumiAI 3D double doors">
+        <div class="door-interior">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-[#4D0E12] text-[#F5EFC6] px-2.5 py-1 rounded-full">Generative SaaS</span>
+              <span class="text-[10px] font-mono text-[#4A2E27]">Click to close</span>
+            </div>
+            <h3 class="font-serif-display font-bold text-2xl sm:text-3xl text-[#4D0E12]">SumiAI / Vivid-ai</h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-[#4A2E27] mt-2">
+              Full-stack AI text-to-image generator SaaS powered by the ClipDrop API, JWT authentication, credit-based monetization, and verified Razorpay backend billing. Deployed with modular Express.js architecture on Render and MongoDB Atlas.
+            </p>
+          </div>
+
+          <div>
+            <div class="grid grid-cols-2 gap-2 my-4 text-center">
+              <div class="rounded-xl bg-white border border-[#4D0E12]/15 py-2">
+                <div class="font-bold text-lg text-[#4D0E12]">66</div>
+                <div class="text-[10px] uppercase text-[#4A2E27]">Active Users</div>
+              </div>
+              <div class="rounded-xl bg-white border border-[#4D0E12]/15 py-2">
+                <div class="font-bold text-lg text-[#4D0E12]">89</div>
+                <div class="text-[10px] uppercase text-[#4A2E27]">AI Images Generated</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">MERN Stack</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">ClipDrop API</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">JWT</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Razorpay</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">MongoDB Atlas</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-4 py-1.5 rounded-full bg-[#4D0E12] text-[#F5EFC6] text-xs font-semibold hover:bg-[#3A0A0D] transition">GitHub ↗</a>
+              <a href="https://render.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-4 py-1.5 rounded-full bg-white text-[#4D0E12] border border-[#4D0E12]/30 text-xs font-semibold hover:bg-[#F5EFC6] transition">Live Demo ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="door-panel door-left"></div>
+        <div class="door-panel door-right"></div>
+        <div class="door-overlay-label">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-[#4A2E27] bg-white/75 px-3 py-1 rounded-full border border-white mb-3">03 // Text-to-Image</span>
+          <h3 class="font-serif-display font-bold text-3xl sm:text-4xl text-[#4D0E12]">SumiAI / Vivid-ai</h3>
+          <p class="text-xs text-[#4A2E27] mt-2 max-w-xs">MERN AI image generator • Credit monetization</p>
+          <span class="mt-5 text-xs font-semibold px-4 py-2 rounded-full bg-[#4D0E12] text-[#F5EFC6] shadow-md">
+            Swing Doors Open →
+          </span>
+        </div>
+      </article>
+
+      <!-- 4. VIATELIER.STUDIO (Butter Yellow Signature Card) -->
+      <article id="project-viatelier" class="door-widget" role="button" tabindex="0" aria-label="Open viatelier.studio 3D double doors">
+        <div class="door-interior">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-[#4D0E12] text-[#F5EFC6] px-2.5 py-1 rounded-full">AI Creative Studio</span>
+              <span class="text-[10px] font-mono text-[#4A2E27]">Click to close</span>
+            </div>
+            <h3 class="font-serif-display italic font-bold text-2xl sm:text-3xl text-[#4D0E12]">viatelier.studio</h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-[#4A2E27] mt-2">
+              Where full-stack engineering precision meets editorial taste. Flagship scroll-driven web experiences, bespoke AI visual campaigns, digital model Via, prompt engineering systems, and cinematic motion reels for modern brands.
+            </p>
+          </div>
+
+          <div>
+            <div class="rounded-xl bg-[#F5EFC6] border border-[#4D0E12]/20 py-2.5 px-4 text-center mb-4">
+              <div class="text-xs font-bold text-[#4D0E12]">Founder &amp; Creative Director — Tanvi Niturkar</div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Brand Campaigns</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Scroll-Driven Web</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Digital Model Via</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Prompt Engineering</span>
+              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white border border-[#4D0E12]/15 text-[#231815]">Motion Reels</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <a href="#contact" onclick="event.stopPropagation()" class="px-4 py-1.5 rounded-full bg-[#4D0E12] text-[#F5EFC6] text-xs font-semibold hover:bg-[#3A0A0D] transition">Work With Studio →</a>
+            </div>
+          </div>
+        </div>
+        <div class="door-panel door-left door-left-butter"></div>
+        <div class="door-panel door-right door-right-butter"></div>
+        <div class="door-overlay-label">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-[#4D0E12] bg-white/80 px-3 py-1 rounded-full border border-[#4D0E12]/15 mb-3">04 // Creative Agency</span>
+          <h3 class="font-serif-display italic font-bold text-4xl sm:text-5xl text-[#4D0E12]">viatelier.studio</h3>
+          <p class="text-xs text-[#4A2E27] mt-2 max-w-xs">Brand campaigns • Scroll-driven web • Digital model Via</p>
+          <span class="mt-5 text-xs font-semibold px-4 py-2 rounded-full bg-[#4D0E12] text-[#F5EFC6] shadow-md">
+            Swing Doors Open →
+          </span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE, EDUCATION & DUAL-TRACK SKILLS -->
+  <section id="experience" class="py-16 px-4 sm:px-8 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="font-serif-display font-bold text-4xl sm:text-5xl text-[#4D0E12]">
+        experience &amp; skills
+      </h2>
+      <p class="mt-2 text-sm text-[#4A2E27]">
+        Production software engineering paired with editorial AI creative direction.
+      </p>
+    </div>
+
+    <!-- Experience Timeline -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <article class="frosted-card rounded-3xl p-6 sm:p-7">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-serif-display font-bold text-xl text-[#4D0E12]">Software Engineer Intern</h3>
+            <p class="text-sm font-semibold text-[#4A2E27]">@ITJobxs.com</p>
+          </div>
+          <span class="text-xs font-mono font-semibold bg-white text-[#4D0E12] px-3 py-1 rounded-full border border-[#4D0E12]/15">
+            Apr 2026 – Present
+          </span>
+        </div>
+        <ul class="space-y-2 text-sm text-[#231815]/90 list-disc pl-5 leading-relaxed">
+          <li>Designed and developed fully responsive web pages for a dedicated section of ITJobxs.com.</li>
+          <li>Engineered user verification/authentication and bot &amp; fake post detection using Google reCAPTCHA integration.</li>
+        </ul>
+      </article>
+
+      <article class="frosted-card rounded-3xl p-6 sm:p-7">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-serif-display font-bold text-xl text-[#4D0E12]">Software Engineer Trainee</h3>
+            <p class="text-sm font-semibold text-[#4A2E27]">Bluestock Fintech Pvt Ltd, Pune</p>
+          </div>
+          <span class="text-xs font-mono font-semibold bg-white text-[#4D0E12] px-3 py-1 rounded-full border border-[#4D0E12]/15">
+            Dec 2025 – Apr 2026
+          </span>
+        </div>
+        <ul class="space-y-2 text-sm text-[#231815]/90 list-disc pl-5 leading-relaxed">
+          <li>Built an end-to-end Python data pipeline (REST APIs + Pandas + MySQL) to fetch, clean, and analyze ROE, dividend, and borrowings.</li>
+          <li>Designed configurable rule-based business logic classifying Pros &amp; Cons across 90+ companies with reliable batch processing.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Education Card -->
+    <div class="frosted-card rounded-3xl p-6 sm:p-7 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#4A2E27]">Education</span>
+        <h3 class="font-serif-display font-bold text-2xl text-[#4D0E12] mt-0.5">
+          B.Tech — Information Technology
+        </h3>
+        <p class="text-sm text-[#4A2E27] mt-0.5">M.S. Bidve Engineering College, Latur</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-xs font-bold bg-[#4D0E12] text-[#F5EFC6] px-4 py-1.5 rounded-full">
+          CGPA: 8.23
+        </span>
+        <span class="text-xs font-mono font-semibold bg-white text-[#4D0E12] px-4 py-1.5 rounded-full border border-[#4D0E12]/15">
+          Aug 2022 – Aug 2026
+        </span>
+      </div>
+    </div>
+
+    <!-- Dual-Track Skills Grid -->
+    <div id="studio" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Track 1: Engineering -->
+      <div class="frosted-card rounded-3xl p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-serif-display font-bold text-xl text-[#4D0E12]">Engineering Stack</h3>
+          <span class="text-[11px] font-semibold text-[#4D0E12] bg-[#F5EFC6] px-3 py-1 rounded-full border border-[#4D0E12]/15">
+            150+ LeetCode (DSA)
+          </span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium text-[#231815]">
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Java</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Python</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">C</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">JavaScript</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">TypeScript</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">HTML5</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">CSS3</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">React.js</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Next.js</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Tailwind CSS</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Node.js</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Express.js</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">tRPC</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">REST APIs</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">MongoDB</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">PostgreSQL (Neon)</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">MySQL</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Git &amp; GitHub</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Docker</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">CI/CD</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Prisma</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Clerk</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Better Auth</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">OpenAI API</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Vercel</span>
+          <span class="px-3 py-1.5 rounded-full bg-white border border-[#4D0E12]/10">Inngest</span>
+        </div>
+      </div>
+
+      <!-- Track 2: Creative Studio -->
+      <div class="rounded-3xl p-6 sm:p-7 bg-[#F5EFC6]/90 border-2 border-[#4D0E12]/20 shadow-[0_14px_32px_rgba(77,14,18,0.08)]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-serif-display italic font-bold text-xl text-[#4D0E12]">Creative Studio (viatelier.studio)</h3>
+          <span class="text-[11px] font-semibold text-[#F5EFC6] bg-[#4D0E12] px-3 py-1 rounded-full">
+            Direction &amp; Design
+          </span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium text-[#231815]">
+          <span class="px-3 py-1.5 rounded-full bg-white/90 border border-[#4D0E12]/15">Brand Direction</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/90 border border-[#4D0E12]/15">AI Visual Campaigns</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/90 border border-[#4D0E12]/15">Scroll-Driven Web Design</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/90 border border-[#4D0E12]/15">Prompt Engineering</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/90 border border-[#4D0E12]/15">Motion &amp; Reels</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/90 border border-[#4D0E12]/15">UI/UX Prototyping</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/90 border border-[#4D0E12]/15">Digital Model Styling</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FOOTER -->
+  <footer id="contact" class="py-16 px-4 sm:px-8 max-w-6xl mx-auto">
+    <div class="frosted-card rounded-[28px] p-8 sm:p-10 text-center">
+      <span class="text-[11px] font-bold uppercase tracking-widest text-[#4A2E27]">Let's build something unforgettable</span>
+      <h2 class="font-serif-display font-bold text-3xl sm:text-5xl text-[#4D0E12] mt-2">
+        get in touch
+      </h2>
+      <p class="text-sm text-[#4A2E27] mt-2.5 max-w-lg mx-auto">
+        Open for SDE &amp; AI Engineering roles, as well as bespoke web direction &amp; AI campaigns through <span class="font-serif-display italic text-[#4D0E12] font-semibold">viatelier.studio</span>.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold">
+        <a href="mailto:tanvipniturkar98@gmail.com" class="px-5 py-2.5 rounded-full bg-[#4D0E12] text-[#F5EFC6] hover:bg-[#3A0A0D] transition shadow-sm">
+          tanvipniturkar98@gmail.com
+        </a>
+        <a href="tel:+919322700775" class="px-5 py-2.5 rounded-full bg-white text-[#4D0E12] border border-[#4D0E12]/25 hover:bg-[#F5EFC6] transition">
+          +91 9322700775
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-[#4D0E12] border border-[#4D0E12]/25 hover:bg-[#F5EFC6] transition">
+          GitHub ↗
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-[#4D0E12] border border-[#4D0E12]/25 hover:bg-[#F5EFC6] transition">
+          LinkedIn ↗
+        </a>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-[#4D0E12]/12 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#4A2E27]">
+        <span>© 2026 Tanvi Pradeep Niturkar</span>
+        <span class="font-mono">[viatelier.studio // Latur, Maharashtra, India]</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRINTABLE RESUME MODAL -->
+  <dialog id="resumeModal">
+    <div class="p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-[#4D0E12]/20 pb-4 mb-5">
+        <div>
+          <h3 class="font-serif-display font-bold text-2xl sm:text-3xl text-[#4D0E12]">Tanvi Pradeep Niturkar</h3>
+          <p class="text-xs text-[#4A2E27] mt-1">
+            Software Engineer | Full Stack Developer • tanvipniturkar98@gmail.com • 9322700775
+          </p>
+        </div>
+        <button type="button" id="closeResumeBtn" class="no-print w-8 h-8 rounded-full border border-[#4D0E12]/30 text-[#4D0E12] hover:bg-[#4D0E12] hover:text-[#F5EFC6] transition font-bold cursor-pointer">×</button>
+      </div>
+
+      <div class="space-y-4 text-sm text-[#231815]">
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#4D0E12] mb-1">Summary</h4>
+          <p class="leading-relaxed">
+            Software Engineer with experience building three production-grade SaaS applications, including AI-powered workflow automation and multi-agent systems, using Next.js, TypeScript, React, Node.js, and PostgreSQL. Strong foundation in DSA with 150+ LeetCode problems solved.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#4D0E12] mb-1">Experience</h4>
+          <p><strong>Software Engineer Intern — @ITJobxs.com</strong> (Apr 2026 – Present): Responsive web pages, user verification/authentication, bot/fake post detection, Google reCAPTCHA integration.</p>
+          <p class="mt-1.5"><strong>Software Engineer Trainee — Bluestock Fintech Pvt Ltd, Pune</strong> (Dec 2025 – Apr 2026): End-to-end Python data pipeline (REST APIs + Pandas + MySQL) analyzing ROE, dividend, borrowings; rule-based Pros/Cons classifier across 90+ companies.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#4D0E12] mb-1">Projects</h4>
+          <p><strong>Nodebase:</strong> Graph workflow engine (58 workflows, 6 integrations, AES-256 credentials, Next.js 15, tRPC, React Flow, Inngest, Better Auth, Polar).</p>
+          <p class="mt-1"><strong>Mochi:</strong> Multi-agent AI website builder (52 users, 78 apps, ~60s durable generations, GPT-4.1, E2B, Clerk, IJSREM published).</p>
+          <p class="mt-1"><strong>SumiAI:</strong> AI text-to-image SaaS (66 users, 89 images, MERN, ClipDrop API, JWT, Razorpay).</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#4D0E12] mb-1">Education</h4>
+          <p>B.Tech — Information Technology, M.S. Bidve Engineering College, Latur | <strong>CGPA: 8.23</strong> | Aug 2022 – Aug 2026</p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-[#4D0E12]/15 flex items-center justify-end gap-3 no-print">
+        <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-full bg-[#4D0E12] text-[#F5EFC6] text-xs font-semibold hover:bg-[#3A0A0D] transition cursor-pointer">
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Subtle mouse-driven parallax on centerpiece portrait
+    const heroParallax = document.getElementById("heroParallax");
+    window.addEventListener("mousemove", (e) => {
+      if (!heroParallax) return;
+      const nx = (e.clientX / window.innerWidth) - 0.5;
+      const ny = (e.clientY / window.innerHeight) - 0.5;
+      heroParallax.style.transform = `translate3d(${nx * 14}px, ${ny * 9}px, 0)`;
+    }, { passive: true });
+
+    // 3D Swinging Double-Door Project Cards (click & keyboard)
+    document.querySelectorAll(".door-widget").forEach((widget) => {
+      const toggle = () => widget.classList.toggle("is-open");
+      widget.addEventListener("click", toggle);
+      widget.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    // Printable Resume Modal
+    const resumeModal = document.getElementById("resumeModal");
+    document.getElementById("openResumeBtn").addEventListener("click", () => resumeModal.showModal());
+    document.getElementById("closeResumeBtn").addEventListener("click", () => resumeModal.close());
+    resumeModal.addEventListener("click", (e) => {
+      const rect = resumeModal.getBoundingClientRect();
+      const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+      if (!inside) resumeModal.close();
+    });
+  </script>
+</body>
+</html>
